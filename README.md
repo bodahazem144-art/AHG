@@ -1,11 +1,19 @@
-<div align="center">
+# AHG VOICE CONTROL — Ultimate Edition
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+مساعد صوتي شخصي متقدم ومفتوح المعمارية لنظام Android (Kotlin + Jetpack Compose + Material 3)، مصمم للعمل محلياً دون إنترنت في الوظائف المدعومة، مع دعم اللغة العربية الفصحى واللهجة المصرية والإنجليزية.
 
-  <h1>Built with AI Studio</h2>
+## المزايا الرئيسية
+- **عمل محلي بدون إنترنت (Offline-First):** يستخدم `SpeechRecognizer` مع `EXTRA_PREFER_OFFLINE` وفحص `SpeechRecognizer.isOnDeviceRecognitionAvailable` (Android 13+)، مع تحليل الأوامر وتخزين الإعدادات والسجل محلياً في Room وDataStore.
+- **فهم متعدد الصياغات واللهجات:** يدعم الفصحى، اللهجة المصرية (مثل: "وطّي الصوت شوية"، "شغّل الكشاف"، "كلم أحمد")، والإنجليزية، بالإضافة إلى الأوامر المتتابعة في جملة واحدة ("افتح الكاميرا وشغل المصباح وارفع الصوت").
+- **الأمان والخصوصية:** بوابة تأكيد إلزامية للمكالمات والرسائل وعدم الإزعاج، حماية التفضيلات عبر Android Keystore (`AES/GCM/NoPadding`)، قائمة بيضاء صارمة للأوامر، وزر إيقاف طوارئ فوري.
+- **تصميم Luxury Dark بخط النظام الأصلي:** ألوان الأسود الفاخر والبنفسجي المتدرج مع لمسات ذهبية خفيفة، دون تحميل أي خطوط خارجية أو Google Fonts، مع دعم كامل لاتجاه RTL/LTR.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## قيود نظام Android الرسمية الموثقة بصدق
+1. **Wi-Fi / Bluetooth / بيانات الهاتف / وضع الطيران:** تمنع إصدارات Android الحديثة (Android 10+) التطبيقات العادية من تبديل هذه الحالات بصمت؛ لذا يفتح التطبيق شاشات الإعدادات الرسمية (`Settings.ACTION_WIFI_SETTINGS`, `Settings.ACTION_BLUETOOTH_SETTINGS` وغيرها).
+2. **الرسائل القصيرة SMS:** لا يرسل التطبيق رسائل SMS في الخلفية أبداً؛ بل يجهز المسودة في تطبيق الرسائل الرسمي (`ACTION_SENDTO`) لمراجعة المستخدم والموافقة اليدوية.
+3. **خدمة إمكانية الوصول (Accessibility):** اختيارية تماماً ومقيدة بـ `canRetrieveWindowContent="false"` وتُستخدم فقط لإجراءات النظام العامة (الرئيسية، التطبيقات الأخيرة، لوحة الإشعارات).
+4. **حزمة التعرف الصوتي العربية بدون إنترنت:** يعتمد التعرف الصوتي المحلي على توفر حزمة اللغة العربية مثبتة على الجهاز؛ وعند عدم توفرها يوجّه التطبيق المستخدم لتنزيلها من إعدادات الصوت في النظام.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## هيكل المشروع
+- `app/src/main/java/com/ahg/voicecontrol/`: الكود المصدري الكامل لـ Android (Kotlin + Compose + Room + Keystore + Speech + Actions + Tests).
+- `src/`: واجهة الويب التفاعلية ومحرك فهم الأوامر المحلي والاختبارات السريعة في بيئة المعاينة.

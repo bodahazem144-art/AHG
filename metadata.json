@@ -1,0 +1,6 @@
+{
+  "name": "AHG VOICE CONTROL",
+  "description": "AHG VOICE CONTROL — Ultimate Edition: Offline-first intelligent bilingual Arabic and English voice control assistant and complete Android Native Kotlin architecture.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

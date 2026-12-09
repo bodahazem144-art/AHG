@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AHG VOICE CONTROL</string>
+    <string name="accessibility_service_label">AHG Voice Control — إجراءات التنقل الاختيارية</string>
+    <string name="accessibility_service_description">يُستخدم اختيارياً لتنفيذ إجراءات النظام الرسمية مثل الرجوع للشاشة الرئيسية أو فتح التطبيقات الأخيرة أو لوحة الإشعارات بناءً على أمرك الصوتي فقط. لا يقرأ كلمات المرور أو الشاشات الحساسة.</string>
+    <string name="mic_service_channel_name">الاستماع الصوتي النشط</string>
+    <string name="mic_service_notification_title">AHG VOICE CONTROL يستمع الآن</string>
+    <string name="mic_service_notification_body">الميكروفون قيد التشغيل محلياً بأمرك. اضغط إيقاف لإغلاق الاستماع فوراً.</string>
+    <string name="action_emergency_stop">إيقاف فوري</string>
+</resources>
